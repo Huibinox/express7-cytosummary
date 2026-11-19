@@ -1,71 +1,22 @@
-V3.5.5 验证导出横向滚动修复
-验证Summary和验证Summary公式均只冻结首行，不再冻结左侧14列，避免普通屏幕看不到右侧指标。计算和数据不变。已导出的文件可在Excel中取消冻结窗格；更新后重新导出即可应用修复。
-
-V3.5.4 验证结果双页导出
-验证Summary为数值页，按材料、Run、分析员及管组保留原始管，每个样本管组下增加Mean、CV%两行。Control/FMO保留但不参与样本统计。
-验证Summary公式为第二页，行列与数值页相同；Mean、CV和Baseline比较为真实Excel公式，引用验证计算明细中的未舍入数值。
-末尾单独列出批间比较：Baseline Mean、当前Run Mean、与Baseline均值CV%。沿用两个Run均值的样本CV算法，不改变为ANOVA批间精密度。
-未设置验证批次仍可导出批内结果，不自动指定Baseline。缺失复管、零均值或来源歧义按原规则标出；不填0。
-Mean跟随汇报项中对应原始指标精度；无对应设置时Events原始值默认整数、Mean默认一位小数。CV使用当前Panel独立CV小数位。
-验证CV、验证原始数据、来源、验证历史留档、计算说明继续保留，新增验证计算明细以追溯公式输入。
-旧数据库和配置兼容，无新增依赖。重新导出验证结果即可。已用合成数据核对双页、材料分组、Control、缺复管、零均值和未分批情况，并回归正式ABS导出；未进行正式软件验证。
-
-V3.5.3 ABS公式展示更新
-Summary公式页的本Panel Beads回算ABS直接使用计算明细的Events / Beads Events × Beads总数 / 血量四个输入单元格，不再仅引用已计算ABS。精度设置仍由外层ROUND处理，Summary数值页及计算口径不变。跨Panel引用和回算沿用原有公式与追溯。更新软件后重新导出即可。
-
-V3.5.2 单Panel汇报项模板
-汇报项只按当前Panel保存、导出和载入，不再提供多Panel方法模板入口，也不会自动新建项目。
-跨Panel ABS模板按来源Panel名称重新关联当前项目，需先载入并保存来源Panel的ABS配置。模板不携带具体来源记录选择，不修改当前项目的导入字段映射和验证Run设置。
-旧整套模板仅提取与当前Panel同名的配置，不创建其他Panel。数据库、已有数据、计算口径不变。
-
-V3.5.1 配置载入修复
-顶部“载入配置”自动区分单Panel配置和整套方法模板。选择整套模板时，输入新项目名称后创建全部Panel并重新关联ABS来源，不覆盖当前项目。取消不修改项目。无效汇报项列表显示明确提示，不再直接显示columns字段错误。
-
-V3.5.0 方法建库与汇报项操作更新
-
-1. 方法模板 / 复制：填写方法名称、版本及新项目名称。可保存当前项目所有Panel配置为模板，或直接复制配置建立新项目；支持JSON模板导入导出。
-模板不复制样本、Run的Beads/血量、验证Run分组和具体父群记录选择。跨Panel关系按新项目Panel重新关联。已有项目不随模板变化。相同方法名称和版本不覆盖，请使用新版本。
-2. 汇报项支持搜索，双击输出名称或精度直接修改，Enter应用、Esc取消。Ctrl多选、Shift连选、Ctrl+A选中当前可见项。批量精度保持原有功能。
-3. 拖动行排序，取消上下箭头。可以拖动选中的一组指标，靠近列表边缘滚动。搜索状态请先清空搜索再排序，避免隐藏项顺序不明确。
-4. “汇报 / 暂不汇报”切换选中项；不删除配置。暂不汇报的指标仍可作为计算来源，Summary及Summary公式页不显示；计算明细保留追溯信息。
-5. “引用其他Panel ABS”只列出其他Panel的Beads回算ABS。引用列与后续子群共用同一套来源选择；仍优先同Run，有歧义时不任意选取。
-6. 多选原始指标后“批量生成ABS”：Events可批量生成Beads回算项；百分比可选择已引用的ABS生成子群计算项。默认0–100，保留0–1选项，生成前展示计算关系。
-7. 来源存在多条时，在引用ABS上“指定父群来源管”；子群共用该选择。编辑引用项可选择同Run复管均值，仍沿用原有复管合法性检查。
-8. “检查配置”核对配置关系及已导入数据中可用的来源列。无数据时可先建模板，Run参数不阻止保存方法配置。
-9. 单个指标表单默认收起；已有原始指标和跨Panel配置继续兼容。计算口径、Summary数值/公式双页及依赖不变。
-
-已使用合成数据检查直接ABS、子群回算、来源选择共用、来源歧义、隐藏列、模板重新关联与失败回滚；检查140项批量精度、旧导出和UI操作。未进行正式软件验证。升级前请备份数据库。
-
-V3.4.7 批量设置指标小数位
-汇报指标列表支持Ctrl多选、Shift连选、Ctrl+A全选。点击“批量设置小数位”，输入0–10位后应用，再点击顶部保存配置。只修改选中数值指标，文本项跳过；其他指标及独立CV精度不变。
-
-V3.4.6 汇报项页面布局优化
-汇报指标与ABS / CV设置分为两个页签；增加编辑选中项按钮；扩展指标列表空间；ABS来源按需显示。计算规则、配置格式及依赖不变。
-
-## V3.4.5
-
-Summary数值页 + Summary公式页；新增独立Summary CV小数位设置。公式与结果基于未舍入数据，缺失结果不填0。
-
 # Express7 CytoSummary
 
-**Express7 数据汇总 · Flow Cytometry Data Summary**
+A Python, SQLite, and Tkinter/CustomTkinter desktop tool for flow cytometry data summaries, validation statistics, and Excel consistency checks.
 
-当前版本：**V3.4.4**
+**Latest update documented here: V3.5.5**  
+Author: Guibin Huang
 
-作者：Guibin Huang
+The software interface and exported worksheet names remain unchanged. Chinese labels below identify existing controls, worksheets, and files.
 
-基于 Python、SQLite 和 Tkinter/CustomTkinter 的桌面工具，用于流式细胞术数据汇总、验证统计和 Excel 一致性核查。
+## Main features
 
-## 主要功能
+- Organise data by project and panel, with subject information, sample results, and operation records. Search and paginate the workbench and subject library.
+- Export summaries, calculation details, change records, and replicate CVs with configurable decimal places or significant figures.
+- Set validation runs and a baseline manually, then calculate within-run CVs and CVs comparing run means with the baseline mean.
+- Compare selected worksheets and columns in two Excel workbooks and export per-sample checks and detailed differences without modifying the originals.
 
-- 按项目和 Panel 管理数据，维护受试者信息、样本结果及操作记录；工作台和受试者库支持搜索、分页。
-- 导出 Summary、计算明细、变更记录和复管 CV，支持配置小数位或有效数字。
-- 手动设置验证批次及 Baseline，计算批内 CV 和与 Baseline 均值的 CV。
-- 比较两个 Excel 的指定工作表和列，生成逐样本核查、差异明细等报告，保留原文件。
+## Installation and launch
 
-## 安装与启动
-
-在 Windows 上安装带有 Tkinter 的 Python。将本仓库下载并解压，在项目文件夹中打开终端，运行：
+Install Python with Tkinter on Windows. Download and extract the repository, open a terminal in its folder, and run:
 
 ```powershell
 py -m venv .venv
@@ -73,39 +24,103 @@ py -m venv .venv
 .\.venv\Scripts\python.exe express7_v2.py
 ```
 
-`express7_v2.py` 与 `consistency_check.py` 必须放在同一目录。主程序文件名沿用旧版命名，程序版本为 V3.4.4。
+Keep `express7_v2.py` and `consistency_check.py` in the same directory. The main script retains its original filename.
 
-启动后按提示新建或选择已有数据库。已有用户可选择原数据库，无需重新导入已有数据。不要同时用两个版本修改同一个数据库。
+Create a database or select an existing one when prompted. Existing users can select their original database without reimporting data. Do not edit the same database with two software versions simultaneously.
 
-## V3.4.4 要点
+## Version notes
 
-- 工作台和受试者库支持搜索及每页 100/200/500 条查看；工作台可按 Run 筛选，列排序作用于全部筛选结果。
-- 点击“数据异常”数字，只查看资料冲突或 Beads 待确认的记录；点击“显示全部”恢复。F 标记本身不计入该异常数字。
-- “导入异常”单独显示问题文件；表格搜索、异常筛选和分页不改变 Summary 的导出范围。
-- 结果预览、复管 CV 及验证计算/导出在后台执行；预览支持分页。批量导入显示当前文件和文件进度。
-- Summary 状态同时检查数据、配置和“排除 F”条件，并显示上次导出的时间、条件及记录数。
-- 移除独立历史页面；后台的版本链、来源、操作记录及导出变更记录保留。
+### V3.5.5: Horizontal scrolling in validation exports
 
-## V3.4.3 要点
+The validation summary (`验证Summary`) and formula summary (`验证Summary公式`) now freeze only the header row. Previously, freezing the first 14 columns could hide right-hand metrics on ordinary screens. Calculations and data are unchanged. For existing exports, unfreeze panes in Excel; exporting again with this version applies the fix.
 
-- Summary 的 Average、CV% 统计行遵循“rpt复管CV”配置。
-- Summary 时间点采用 Cycle、Visit、采血阶段、Pre / Post、时长五列。
-- 验证统计按手动设置的批次与 Baseline 计算，增加“验证Summary”工作表。
-- 一致性核查增加“逐样本核查”第一页，按比较精度标红差异。
+### V3.5.4: Paired validation result and formula sheets
 
-详细计算口径、缺失值处理、操作步骤和原版检查记录见 [使用说明](使用说明.txt)。
+- `验证Summary` is the value sheet. It retains original tubes by material, run, analyst, and tube group, and adds Mean and CV% rows below each sample tube group. Control/FMO tubes remain visible but do not contribute to sample statistics.
+- `验证Summary公式` has the same layout. Mean, CV, and baseline comparisons use actual Excel formulas referencing unrounded values in `验证计算明细`.
+- A separate final section shows Baseline Mean, current Run Mean, and the CV of those two means. This retains the sample CV calculation for two run means; it is not an ANOVA estimate of between-run precision.
+- Within-run results can be exported without assigning validation batches. A baseline is not selected automatically. Missing replicates, zero means, and ambiguous sources retain their existing flags; missing results are not filled with zero.
+- Mean follows the configured precision of the corresponding raw reporting metric. Without a matching setting, raw Events default to integers and Mean to one decimal place. CV uses the current panel's independent CV precision.
+- Validation CV, raw data, source information, history, and calculation notes are retained. The new calculation-detail sheet traces formula inputs.
+- Existing databases and configurations remain compatible, with no added dependencies. Re-export validation results to use the new layout.
 
-## 文件说明
+Synthetic data checks covered the paired sheets, material grouping, controls, missing replicates, zero means, and unassigned batches, with regression checks for routine ABS exports. This was not formal software validation.
 
-| 文件 | 用途 |
+### V3.5.3: Direct ABS formulas
+
+For bead-based ABS in the current panel, the Summary formula sheet (`Summary公式`) now uses the four source cells directly:
+
+`Events / Beads Events × Total Beads / Blood Volume`
+
+It no longer only references a precomputed ABS value. The outer ROUND still applies configured precision. The Summary value sheet and calculation definitions are unchanged. Cross-panel references and derived calculations retain their existing formulas and traceability. Re-export after updating.
+
+### V3.5.2: Single-panel reporting templates
+
+Reporting configurations are saved, exported, and loaded for the current panel only. The multi-panel method-template entry point is removed, and loading does not automatically create a project.
+
+Cross-panel ABS templates reconnect sources by panel name in the current project. Load and save the source panel's ABS configuration first. Templates do not carry specific source-record selections or change import mappings or validation-run settings.
+
+Older full-method templates contribute only the configuration whose panel name matches the current panel; they do not create other panels. Databases, existing data, and calculation definitions are unchanged.
+
+### V3.5.1: Configuration loading fix
+
+The top-level Load Configuration control (`载入配置`) distinguishes single-panel configurations from full-method templates. For full templates, entering a new project name creates the panels and reconnects ABS sources without overwriting the current project. Cancelling makes no changes. Invalid reporting-item lists produce a clear message instead of a raw columns-field error.
+
+### V3.5.0: Method setup and reporting-item operations
+
+1. Method Template / Copy accepts a method name, version, and new project name. It can save all panel configurations as a template or copy them to a new project, with JSON import/export. Templates exclude samples, run-specific beads/blood volumes, validation-run groups, and specific parent-source record selections. Cross-panel relationships reconnect to the new panels. Existing projects do not change. A method name/version pair is not overwritten; use a new version. The template scope was subsequently narrowed in V3.5.2.
+2. Reporting items support search. Double-click output names or precision to edit; Enter applies and Esc cancels. Ctrl selects multiple items, Shift selects a range, and Ctrl+A selects all visible items. Batch precision remains available.
+3. Drag rows to reorder, including groups of selected metrics, with scrolling near list edges. Clear search before reordering so hidden-item positions are unambiguous. Up/down arrows are removed.
+4. Report / Do Not Report (`汇报 / 暂不汇报`) toggles selected items without deleting their configuration. Hidden metrics can still supply calculations. They are omitted from Summary and its formula sheet but remain traceable in calculation details.
+5. Reference ABS from Another Panel (`引用其他Panel ABS`) lists only bead-based ABS from other panels. Referenced columns and downstream subpopulations share source selections. Same-run records take priority; ambiguous sources are not chosen arbitrarily.
+6. Batch Generate ABS (`批量生成ABS`) creates bead-based ABS items from selected Events metrics, or subpopulation items from percentage metrics and an already referenced ABS. Percentages default to 0–100, with a 0–1 option. Relationships are shown before generation.
+7. When several sources exist, select the parent source tube on the ABS reference (`指定父群来源管`); subpopulations share that choice. Reference items can also use the mean of same-run replicates, subject to existing replicate-validity checks.
+8. Check Configuration (`检查配置`) checks relationships and available source columns in imported data. Templates can be prepared before data import; missing run parameters do not prevent saving method configurations.
+9. The individual metric form is collapsed by default. Existing raw metrics and cross-panel configurations remain compatible. Calculation definitions, the paired Summary sheets, and dependencies are unchanged.
+
+Synthetic checks covered direct ABS, derived subpopulations, shared source selections, ambiguous sources, hidden columns, template reconnection, and rollback after failure. Checks also covered batch precision for 140 items, older exports, and UI operations. This was not formal software validation. Back up the database before upgrading.
+
+### V3.4.7: Batch decimal precision
+
+Use Ctrl, Shift, or Ctrl+A in the reporting-item list, click Batch Set Decimal Places (`批量设置小数位`), enter 0–10, apply, and save the configuration at the top. Only selected numeric metrics change; text items are skipped. Other metrics and independent CV precision remain unchanged.
+
+### V3.4.6: Reporting layout
+
+Reporting metrics and ABS/CV settings use separate tabs. An Edit Selected Item button, a larger metric list, and source controls shown as needed improve the layout. Calculations, configuration format, and dependencies are unchanged.
+
+### V3.4.5: Summary value and formula sheets
+
+Paired Summary value/formula sheets and independent Summary CV precision. Formulas and results use unrounded data; missing results are not replaced with zero.
+
+### V3.4.4: Viewing and background processing
+
+- Search the workbench and subject library and view 100/200/500 records per page. Filter the workbench by run; sorting applies to the entire filtered result set.
+- Click the Data Issues count (`数据异常`) to show information conflicts or beads awaiting confirmation. Show All (`显示全部`) restores the view. An F flag alone does not contribute to the issue count.
+- Import Issues (`导入异常`) lists problem files separately. Table search, issue filters, and pagination do not alter the Summary export scope.
+- Result preview, replicate CVs, and validation calculations/exports run in the background. Previews support pagination, and batch import shows the current file and file progress.
+- Summary status checks data, configuration, and Exclude F, and displays the last export time, criteria, and record count.
+- The separate history page is removed. Version chains, sources, operation records, and exported change records remain available internally.
+
+### V3.4.3: Summary statistics and consistency checks
+
+- Summary Average and CV% rows follow the replicate-CV reporting setting (`rpt复管CV`).
+- Summary timepoints use five columns: Cycle, Visit, collection phase, Pre/Post, and duration.
+- Validation statistics use manually assigned batches and a baseline, with a validation summary worksheet (`验证Summary`).
+- Consistency checking adds a first-sheet per-sample review (`逐样本核查`), highlighting differences according to comparison precision.
+
+Detailed calculation definitions, missing-value handling, operating steps, and original check records are available in the [original user guide](使用说明.txt), which remains in Chinese.
+
+## Files
+
+| File | Purpose |
 | --- | --- |
-| `express7_v2.py` | 主程序、数据库管理、汇总及验证导出 |
-| `consistency_check.py` | Excel 一致性核查模块 |
-| `requirements.txt` | 固定版本的第三方依赖 |
-| `使用说明.txt` | 原版使用说明和版本记录 |
+| `express7_v2.py` | Main application, database management, summary and validation exports |
+| `consistency_check.py` | Excel consistency-checking module |
+| `requirements.txt` | Pinned third-party dependencies |
+| `使用说明.txt` | Original user guide and version history |
 
-## 数据与版本说明
+## Data and verification notes
 
-本仓库以 `Express7_V3_4_3_PairedCheck_no_bat.zip` 为初始版本，V3.4.4 改善查看和后台处理体验。仓库不附带样本 Excel、业务数据库或数据库备份；这些文件及本地环境文件已加入 `.gitignore`。
+The repository started from `Express7_V3_4_3_PairedCheck_no_bat.zip`; V3.4.4 improved viewing and background processing. Sample Excel files, operational databases, database backups, and local environment files are excluded through `.gitignore`.
 
-本次更新使用模拟数据检查分页、异常筛选、导出条件状态、后台预览及完整范围导出，未重新验证全部业务计算。Excel 中的原始指标通常保存为数值，ABS 和部分 CV 保留公式，需要 Excel 计算并保存后才能供依赖公式缓存的核查工具读取。
+The V3.4.4 update was checked with simulated data for pagination, issue filtering, export-condition status, background previews, and full-scope exports. Those checks did not revalidate every business calculation. Raw metrics in Excel are generally numeric, while ABS and some CVs retain formulas. Excel must calculate and save these workbooks before tools relying on cached formula values can read them.
